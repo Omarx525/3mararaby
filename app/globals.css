@@ -173,3 +173,6 @@ body { background-image: radial-gradient(900px 400px at 85% -80px, #dbeafe99, tr
 .band::before { content: ''; position: absolute; inset: auto -60px -80px auto; width: 240px; height: 240px; border-radius: 50%; background: #ffffff1f; }
 .foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 @media (max-width: 820px) { .editor { transform: none; } .float-cert { inset-inline-start: 8px; bottom: -18px; } }
+
+.hero-art { padding-bottom: 34px; }
+.float-cert { bottom: 0; inset-inline-start: auto; inset-inline-end: -8px; }
