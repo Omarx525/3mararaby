@@ -13,4 +13,11 @@ export const themes: Record<string, { grad: string; mark: string }> = {
   excel: { grad: 'linear-gradient(135deg,#15803d,#4ade80)', mark: 'XL' },
   statistics: { grad: 'linear-gradient(135deg,#6d28d9,#a78bfa)', mark: 'Σ' },
   'data-viz': { grad: 'linear-gradient(135deg,#4338ca,#818cf8)', mark: 'Viz' },
+  typescript: { grad: 'linear-gradient(135deg,#1d4ed8,#60a5fa)', mark: 'TS' },
+  react: { grad: 'linear-gradient(135deg,#0e7490,#22d3ee)', mark: 'Re' },
+  linux: { grad: 'linear-gradient(135deg,#111827,#4b5563)', mark: '>_' },
+  prompting: { grad: 'linear-gradient(135deg,#7c3aed,#f0abfc)', mark: 'Pr' },
+  automation: { grad: 'linear-gradient(135deg,#047857,#a3e635)', mark: 'Au' },
+  cybersecurity: { grad: 'linear-gradient(135deg,#7f1d1d,#f97316)', mark: 'Sec' },
+  nodejs: { grad: 'linear-gradient(135deg,#166534,#86efac)', mark: 'Js' },
 };
