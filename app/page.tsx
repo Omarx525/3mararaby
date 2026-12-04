@@ -31,7 +31,14 @@ export default function Home() {
             <Link className="btn lg" href="/courses/python">{ar ? 'ابدأ بايثون' : 'Start Python'}</Link>
           </div>
         </div>
-        <div className="hero-art"><img src="/hero.png" alt="" /></div>
+        <div className="hero-art">
+          <div className="editor" dir="ltr" aria-hidden="true">
+            <div className="editor-bar"><i /><i /><i /><span>lesson_01.py</span><b>{ar ? 'تمرين' : 'Exercise'}</b></div>
+            <pre>{`# ${ar ? 'أول برنامج بايثون' : 'Your first Python program'}\nname = "3mararaby"\nprint("مرحبا يا", name)\n\n>>> مرحبا يا 3mararaby`}</pre>
+            <div className="editor-foot"><span>✓ {ar ? 'إجابة صحيحة' : 'Correct answer'}</span><span>+10 XP</span></div>
+          </div>
+          <div className="float-cert" dir="ltr"><span className="seal sm">✓</span><div><strong>{ar ? 'شهادة موثقة' : 'Verified certificate'}</strong><small>ID 3MR-2026-0042</small></div></div>
+        </div>
       </section>
 
       <section className="stats">
@@ -41,6 +48,15 @@ export default function Home() {
       <section>
         <div className="sec-head"><h2>{ar ? 'الكورسات' : 'Courses'}</h2><Link href="/courses" className="more">{ar ? 'شوف الكل' : 'See all'}</Link></div>
         <div className="grid">{courses.map((c) => <CourseCard key={c.id} c={c} />)}</div>
+      </section>
+
+      <section>
+        <div className="sec-head"><h2>{ar ? 'الخطط' : 'Plans'}</h2><Link href="/pricing" className="more">{ar ? 'قارن الخطط' : 'Compare plans'}</Link></div>
+        <div className="plans">
+          {[[ar ? 'مجاني' : 'Free', '0', ar ? 'كل الكورسات الأساسية والشهادات' : 'All core courses and certificates', false], ['Plus', '', ar ? 'محتوى الأعضاء ومشاريع إضافية' : 'Members content and extra projects', true], ['Pro', '', ar ? 'كل حاجة + مراجعة مشاريعك' : 'Everything + project reviews', false]].map(([n, p, d, hl]) => (
+            <div key={String(n)} className={'plan' + (hl ? ' hl' : '')}><h3>{n}</h3><p className="muted">{d}</p><Link className={'btn' + (hl ? ' primary' : '')} href="/pricing">{ar ? 'شوف التفاصيل' : 'See details'}</Link></div>
+          ))}
+        </div>
       </section>
 
       <section className="band alt">
