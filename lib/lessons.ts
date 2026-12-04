@@ -105,7 +105,8 @@ const ai: Lesson[] = [
     '# قاعدة بسيطة\nراجع المهم · ما تشاركش أسرار', 'إيه اللي ما تكتبوش لأداة ذكاء اصطناعي؟', 'What should you never type into an AI tool?', ['كلمة السر', 'سؤال عن درس', 'اسم لغة برمجة', 'طلب ملخص'], 0),
 ];
 import { extraLessons, extraExercises } from './lessons-extra';
-export const lessonsByCourse: Record<string, Lesson[]> = { python, javascript, c, rust, lua, elixir, 'ai-basics': ai, ...extraLessons };
+import { moreLessons, moreExercises } from './lessons-more';
+export const lessonsByCourse: Record<string, Lesson[]> = { python, javascript, c, rust, lua, elixir, 'ai-basics': ai, ...extraLessons, ...moreLessons };
 
 export type Ex = { ar: string; en: string; code: string; answer: string };
 export const exercises: Record<string, Record<number, Ex>> = {
@@ -147,3 +148,4 @@ export const exercises: Record<string, Record<number, Ex>> = {
     },
 };
 Object.assign(exercises, extraExercises);
+Object.assign(exercises, moreExercises);
