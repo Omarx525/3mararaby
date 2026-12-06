@@ -1,0 +1,8 @@
+# Never commit signing material or build output
+keys/
+*.jks
+*.keystore
+*.p12
+*.apk
+out/
+gen/

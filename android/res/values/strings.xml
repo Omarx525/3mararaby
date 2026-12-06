@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">3mararaby</string>
+    <string name="splash_tagline">اتعلم البرمجة بالعربي</string>
+    <string name="offline_title">مفيش اتصال بالإنترنت</string>
+    <string name="offline_body">اتأكد من النت وجرب تاني.</string>
+    <string name="offline_retry">جرب تاني</string>
+    <string name="exit_hint">دوس رجوع تاني عشان تقفل التطبيق</string>
+    <string name="download_started">التحميل بدأ</string>
+    <string name="download_failed">مش قادر أحمّل الملف</string>
+    <string name="print_failed">مش قادر أفتح الطباعة</string>
+    <string name="share_hint">شارك التطبيق</string>
+</resources>
