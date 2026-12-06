@@ -58,9 +58,10 @@ export default function Download() {
           : 'The app is not on Google Play yet. Downloading here is free and needs no store, and the file is signed with our own app certificate.'}
       </div>
 
-      <p className="meta-line">
-        {ar ? 'بصمة الملف (SHA-256):' : 'File fingerprint (SHA-256):'} <code style={{ direction: 'ltr', display: 'inline-block' }}>{SHA256}</code>
-      </p>
+      <div className="meta-line" style={{ marginTop: 18 }}>
+        <div>{ar ? 'بصمة الملف (SHA-256):' : 'File fingerprint (SHA-256):'}</div>
+        <code style={{ direction: 'ltr', display: 'block', textAlign: 'left', wordBreak: 'break-all', fontSize: 12, marginTop: 4 }}>{SHA256}</code>
+      </div>
 
       <p style={{ marginTop: 20 }}>
         {ar
