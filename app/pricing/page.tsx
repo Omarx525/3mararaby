@@ -15,8 +15,8 @@ export default function Pricing() {
   return (
     <>
       <h1>{ar ? 'الخطط' : 'Plans'}</h1>
-      <p className="lead">{ar ? 'التعلم الأساسي هيفضل مجاني. الخطط المدفوعة لسه تحت التجهيز.' : 'Core learning stays free. Paid plans are still being prepared.'}</p>
-      <div className="callout warn">{ar ? 'الدفع بتحويل فودافون كاش، وبنراجع التحويل ونفعل الخطة. مميزات الخطط هنا تجريبية وممكن تتغير.' : 'Pay by Vodafone Cash transfer; we review it and activate the plan. Plan features here are placeholders and may change.'}</div>
+      <p className="lead">{ar ? 'التعلم الأساسي مجاني. الخطط المدفوعة اختيارية والدفع بتحويل فودافون كاش.' : 'Core learning is free. Paid plans are optional and you pay by Vodafone Cash.'}</p>
+      <div className="callout">{ar ? 'حوّل المبلغ على فودافون كاش للرقم 01033542875، وبعد التحويل اكتب رقم العملية ورقم الموبايل اللي حوّلت منه في صفحة الاشتراك. بنراجع التحويل ونفعّل الخطة، والمحتوى المدفوع بيتجهز وبيتضاف على صفحة الأعضاء أول بأول.' : 'Send the amount by Vodafone Cash to 01033542875, then enter the transaction reference and the phone you sent from on the checkout page. We review the transfer and activate the plan; paid content is being built and lands on the members page as it is ready.'}</div>
       <div className="plans">
         {plans.map((p) => (
           <div key={p.en} className={p.hl ? 'plan hl' : 'plan'}>
