@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
 import './globals.css';
 import { Cairo } from 'next/font/google';
 const cairo = Cairo({ subsets: ['arabic', 'latin'], display: 'swap', variable: '--font-cairo' });
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PWA />
             <Header />
             <main className="page">{children}</main>
-            <footer className="site-footer"><div className="footer-in"><strong className="foot-brand"><span className="logo">3</span>3mararaby</strong><span>مجاني. الدروس مسودة وبتتطور · Free. Lessons are drafts and keep improving.</span></div></footer>
+            <footer className="site-footer"><div className="footer-in"><strong className="foot-brand"><span className="logo">3</span>3mararaby</strong><span>مجاني. الدروس مسودة وبتتطور · Free. Lessons are drafts and keep improving.</span><Link href="/download">تطبيق الأندرويد · Android app</Link></div></footer>
           </AuthProvider>
         </LangProvider>
       </body>
