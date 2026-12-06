@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PWA />
             <Header />
             <main className="page">{children}</main>
-            <footer className="site-footer"><div className="footer-in"><strong className="foot-brand"><span className="logo">3</span>3mararaby</strong><span>مجاني. الدروس مسودة وبتتطور · Free. Lessons are drafts and keep improving.</span><Link href="/download">تطبيق الأندرويد · Android app</Link></div></footer>
+            <footer className="site-footer"><div className="footer-in"><strong className="foot-brand"><span className="logo">3</span>3mararaby</strong><span>مجاني. الدروس مسودة وبتتطور · Free. Lessons are drafts and keep improving.</span><Link href="/privacy">سياسة الخصوصية · Privacy</Link><Link href="/download">تطبيق الأندرويد · Android app</Link></div></footer>
           </AuthProvider>
         </LangProvider>
       </body>
