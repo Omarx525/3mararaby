@@ -7,23 +7,25 @@ import { useLang } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 
-type Cert = { code: string; student_name: string; completed_at: string };
+type Cert = { code: string; student_name: string; completed_at: string; brand: string | null };
 
 export default function CertificatePage() {
   const { id } = useParams<{ id: string }>();
   const c = getCourse(id);
   const { t, lang } = useLang();
-  const { user, ready, progress } = useAuth();
+  const { user, ready, progress, plan } = useAuth();
   const [cert, setCert] = useState<Cert | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [name, setName] = useState('');
+  const [brand, setBrand] = useState('');
   const [err, setErr] = useState('');
+  const [brandMsg, setBrandMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!user || !c) return;
-    supabase().from('certificates').select('code, student_name, completed_at').eq('course_id', c.id).maybeSingle()
-      .then(({ data }) => { setCert(data as Cert | null); setLoaded(true); });
+    supabase().from('certificates').select('code, student_name, completed_at, brand').eq('course_id', c.id).maybeSingle()
+      .then(({ data }) => { const row = data as Cert | null; setCert(row); if (row?.brand) setBrand(row.brand); setLoaded(true); });
   }, [user, c]);
 
   if (!c) return <p>404</p>;
@@ -35,8 +37,15 @@ export default function CertificatePage() {
     setBusy(true); setErr('');
     const { data, error } = await supabase().rpc('issue_certificate', { p_course: c.id, p_name: name });
     if (error) { setErr(error.message); setBusy(false); return; }
-    const { data: row } = await supabase().from('certificates').select('code, student_name, completed_at').eq('code', data as string).single();
+    const { data: row } = await supabase().from('certificates').select('code, student_name, completed_at, brand').eq('code', data as string).single();
     setCert(row as Cert); setBusy(false);
+  };
+  const saveBrand = async () => {
+    setBrandMsg('');
+    const { error } = await supabase().rpc('set_certificate_brand', { p_course: c.id, p_brand: brand });
+    if (error) { setBrandMsg(lang === 'ar' ? 'ماتحفظش. الشعار متاح لخطة برو بس.' : 'Not saved. The brand line is for Pro members.'); return; }
+    setCert((x) => (x ? { ...x, brand: brand.trim() || null } : x));
+    setBrandMsg(lang === 'ar' ? 'اتحفظ.' : 'Saved.');
   };
 
   if (!cert) {
@@ -62,6 +71,7 @@ export default function CertificatePage() {
       <h1 className="no-print">{t('certTitle')}</h1>
       <div className="cert">
         <div className="cert-inner">
+          {cert.brand && <div className="cert-brand-line">{cert.brand}</div>}
           <div className="cert-brand">{t('brand')}</div>
           <div className="cert-title">{t('certTitle')}</div>
           <div className="cert-rule" />
@@ -79,6 +89,16 @@ export default function CertificatePage() {
       </div>
       <p className="no-print"><button type="button" className="btn primary" onClick={() => window.print()}>{t('download')}</button></p>
       <p className="muted small no-print">{t('downloadHint')}</p>
+
+      {plan === 'pro' && (
+        <section className="no-print">
+          <h2>{lang === 'ar' ? 'شعار مخصص (برو)' : 'Custom brand line (Pro)'}</h2>
+          <p className="muted small">{lang === 'ar' ? 'اكتب اسم شركتك أو صفحتك أو أكاديميتك، وهيطبع فوق الشهادة وبيبان في صفحة التحقق.' : 'Type your company, page or academy name. It prints above the certificate and shows on the verification page.'}</p>
+          <input type="text" maxLength={60} value={brand} onChange={(e) => setBrand(e.target.value)} placeholder={lang === 'ar' ? 'مثال: أكاديمية النور' : 'e.g. Al Noor Academy'} />
+          <p><button type="button" className="btn" disabled={busy} onClick={saveBrand}>{lang === 'ar' ? 'احفظ الشعار' : 'Save brand line'}</button></p>
+          {brandMsg && <div className="callout">{brandMsg}</div>}
+        </section>
+      )}
     </>
   );
 }

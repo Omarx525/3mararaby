@@ -5,7 +5,7 @@ import { getCourse } from '@/lib/courses';
 import { useLang } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 
-type Row = { student_name: string; course_id: string; completed_at: string; issued_at: string };
+type Row = { student_name: string; course_id: string; completed_at: string; issued_at: string; brand: string | null };
 
 export default function Verify() {
   const { code } = useParams<{ code: string }>();
@@ -25,6 +25,7 @@ export default function Verify() {
       {row && (
         <div className="callout">
           <strong>{t('valid')}</strong>
+          {row.brand && <p className="muted small">{row.brand}</p>}
           <p>{row.student_name}<br />{c ? (lang === 'ar' ? c.ar : c.en) : row.course_id}</p>
           <p className="muted small">{t('completedOn')}: {fmt(row.completed_at)} · {t('issuedOn')}: {fmt(row.issued_at)}</p>
         </div>

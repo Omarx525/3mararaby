@@ -16,6 +16,7 @@ export default function AI() {
   const { lang } = useLang();
   const ar = lang === 'ar';
   const c = getCourse('ai-basics')!;
+  const adv = getCourse('ai-advanced')!;
   return (
     <>
       <span className="pill">{ar ? 'تعليم الذكاء الاصطناعي' : 'AI education'}</span>
@@ -23,6 +24,9 @@ export default function AI() {
       <p className="lead">{ar ? 'قسم من قناة 3mararaby لتعليم الذكاء الاصطناعي. ابدأ بكورس الأساسيات المجاني، والباقي جاي.' : 'The AI education section of the 3mararaby channel. Start with the free basics course; more tracks are coming.'}</p>
       <h2>{ar ? 'متاح دلوقتي' : 'Available now'}</h2>
       <div className="grid"><CourseCard c={c} /></div>
+      <h2>{ar ? 'المسار المتقدم (لأعضاء بلس وبرو)' : 'The advanced track (Plus and Pro)'}</h2>
+      <p className="muted">{ar ? 'مسار جديد ومختلف: من الـ API والـ embeddings لحد RAG ووكلاء ومشروع مساعد دعم كامل. عناوين الدروس مفتوحة للكل، والمحتوى لأعضاء الخطط.' : 'A new, different track: from the API and embeddings to RAG, agents and a full support-assistant project. Every lesson title is public; the content is for members.'}</p>
+      <div className="grid"><CourseCard c={adv} /></div>
       <h2>{ar ? 'مسارات جاية' : 'Coming tracks'}</h2>
       <div className="tracks">
         {tracks.map((t) => (
@@ -35,7 +39,7 @@ export default function AI() {
       </div>
       <section className="band alt">
         <h2>{ar ? 'عايز المسارات المتقدمة؟' : 'Want the advanced tracks?'}</h2>
-        <p>{ar ? 'المسارات دي هتبقى ضمن الخطط المدفوعة. الدفع لسه مش شغال.' : 'These tracks will be part of the paid plans. Payment is not live yet.'}</p>
+        <p>{ar ? 'المسارات دي هتبقى ضمن الخطط المدفوعة. الاشتراك بفودافون كاش من صفحة الخطط.' : 'These tracks will be part of the paid plans. You subscribe with Vodafone Cash from the plans page.'}</p>
         <Link className="btn lg light" href="/pricing">{ar ? 'شوف الخطط' : 'See plans'}</Link>
       </section>
     </>

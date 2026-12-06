@@ -1,6 +1,8 @@
 export type Course = {
   id: string; ar: string; en: string; kind: 'known' | 'rare' | 'ai' | 'data'; level: 'beginner' | 'intermediate';
   hours: number; descAr: string; descEn: string; lessons: [string, string][];
+  // Paid tracks: the outline is public, the lesson bodies need an active Plus/Pro plan.
+  tier?: 'plus';
 };
 
 export const courses: Course[] = [
@@ -46,6 +48,10 @@ export const courses: Course[] = [
     lessons: [['إيه هو الأمن السيبراني', 'What cybersecurity is'], ['كلمات المرور', 'Passwords'], ['التصيد', 'Phishing'], ['التحديثات والنسخ الاحتياطي', 'Updates and backups'], ['الأمان في الكود', 'Security in code']] },
   { id: 'nodejs', ar: 'Node.js وبناء API', en: 'Node.js and building APIs', kind: 'known', level: 'intermediate', hours: 6, descAr: 'شغّل جافاسكريبت على السيرفر وابني API.', descEn: 'Run JavaScript on the server and build an API.',
     lessons: [['أول برنامج Node', 'Your first Node program'], ['الـ modules', 'Modules'], ['الملفات والأخطاء', 'Files and errors'], ['سيرفر بـ Express', 'A server with Express'], ['مشروع: API قايمة مهام', 'Project: a todo API']] },
+  { id: 'ai-advanced', ar: 'الذكاء الاصطناعي التطبيقي: مشاريع حقيقية', en: 'Applied AI: real projects', kind: 'ai', level: 'intermediate', hours: 12, tier: 'plus',
+    descAr: 'مسار متقدم: الـ API، تعليمات النظام، embeddings، RAG، أدوات ووكلاء، تقييم وتكلفة، ومشروع مساعد دعم كامل.',
+    descEn: 'An advanced track: the API, system prompts, embeddings, RAG, tools and agents, evals and cost, and a full support-assistant project.',
+    lessons: [['إزاي الموديل بيفكر: التوكنز والسياق', 'How a model thinks: tokens and context'], ['أول اتصال بالـ API من غير ما تدفع', 'Your first API call without paying'], ['تعليمات النظام والمخرجات المنظمة', 'System instructions and structured output'], ['الـ Embeddings: البحث بالمعنى مش بالكلمة', 'Embeddings: search by meaning, not words'], ['بناء RAG: مساعد بيجاوب من ملفاتك', 'Build RAG: an assistant that answers from your files'], ['تحويل النصوص لبيانات: الاستخراج والتصنيف', 'Turning text into data: extraction and classification'], ['الأدوات والوكلاء: لما الموديل ينفذ', 'Tools and agents: when the model acts'], ['التقييم والتكلفة: إزاي تعرف إنه شغال', 'Evals and cost: knowing it actually works'], ['المشروع النهائي: مساعد دعم لموقعك', 'Final project: a support assistant for your site']] },
 ];
 
 export const getCourse = (id: string) => courses.find((c) => c.id === id);

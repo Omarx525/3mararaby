@@ -20,4 +20,5 @@ export const themes: Record<string, { grad: string; mark: string }> = {
   automation: { grad: 'linear-gradient(135deg,#047857,#a3e635)', mark: 'Au' },
   cybersecurity: { grad: 'linear-gradient(135deg,#7f1d1d,#f97316)', mark: 'Sec' },
   nodejs: { grad: 'linear-gradient(135deg,#166534,#86efac)', mark: 'Js' },
+  'ai-advanced': { grad: 'linear-gradient(135deg,#111827,#0f766e)', mark: 'AI+' },
 };
