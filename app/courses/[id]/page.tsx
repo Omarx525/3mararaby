@@ -22,6 +22,7 @@ export default function CoursePage() {
   const done = progress[c.id] || [];
   const full = done.length >= c.lessons.length;
   const paid = c.tier === 'plus';
+  const pending = paid && !planReady;   // do not flash the outline as clickable before the plan loads
   const locked = paid && planReady && !plan;
   return (
     <>
@@ -40,7 +41,9 @@ export default function CoursePage() {
       <p className="muted small">{locked ? (ar ? `${c.lessons.length} دروس · ${c.hours} ساعات` : `${c.lessons.length} lessons · ${c.hours} hours`) : `${t('progress')}: ${done.length}/${c.lessons.length} · ${c.hours} ${t('hours')}`}</p>
       {!user && !paid && <div className="callout warn">{t('signInToSave')} <Link href="/login">{t('login')}</Link></div>}
       <h2>{t('lessons')}</h2>
-      {c.lessons.map((l, n) => locked ? (
+      {c.lessons.map((l, n) => pending ? (
+        <div key={n} className="row"><span>{`${n + 1}. ${l[ar ? 0 : 1]}`}</span></div>
+      ) : locked ? (
         <div key={n} className="row" style={{ opacity: 0.75 }}>
           <span>{`${n + 1}. ${l[ar ? 0 : 1]}`}</span>
           <span className="tag soon">{ar ? 'لأعضاء بلس' : 'Plus'}</span>
