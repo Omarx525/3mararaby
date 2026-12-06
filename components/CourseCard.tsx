@@ -21,7 +21,7 @@ export default function CourseCard({ c }: { c: Course }) {
         <h3>{lang === 'ar' ? c.ar : c.en}</h3>
         <p className="muted small">{lang === 'ar' ? c.descAr : c.descEn}</p>
         <p className="meta-line">
-          {c.tier === 'plus' && <span className="tag soon" style={{ marginInlineEnd: 6 }}>{lang === 'ar' ? 'بلس' : 'Plus'}</span>}
+          {c.tier === 'plus' && <span className="tag soon" style={{ display: 'inline-block', marginInlineEnd: 8 }}>{lang === 'ar' ? 'بلس' : 'Plus'}</span>}{' '}
           {t(c.level)} · {c.lessons.length} {t('lessonsWord')} · {c.hours} {t('hours')}
         </p>
         <div className="bar" aria-hidden="true"><div style={{ width: `${pct}%` }} /></div>
