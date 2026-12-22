@@ -7,6 +7,7 @@ import { lessonsByCourse, exercises } from '@/lib/lessons';
 import { useLang } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import NextStep from '@/components/NextStep';
 
 // Lesson bodies for paid tracks are stored in Supabase (public.paid_lessons) and the
 // database only returns them to an account with an active plan.
@@ -117,7 +118,7 @@ export default function LessonPage() {
         </div>
         <button type="button" className="btn primary" disabled={sel === null} onClick={() => { setQuizChecked(true); if (right) markDone(c.id, n); }}>{t('check')}</button>
         {quizChecked && (right ? <div className="callout">{user ? t('quizOk') : t('correct')}{view.quiz.explain ? <><br />{view.quiz.explain}</> : null}</div> : <div className="callout warn">{t('quizNo')}</div>)}
-        {!user && <div className="callout warn">{t('signInToSave')} <Link href="/login">{t('login')}</Link></div>}
+        {!user && <div className="callout warn">{t('signInToSave')} <Link href={`/login?next=${encodeURIComponent(`/courses/${c.id}/${n + 1}`)}`}>{t('login')}</Link></div>}
         {isDone && !quizChecked && <p className="muted">✓ {t('done')}</p>}
       </section>
 
@@ -126,6 +127,8 @@ export default function LessonPage() {
         {n < c.lessons.length - 1 && <Link className="btn" href={`/courses/${c.id}/${n + 2}`}>{t('next')}</Link>}
         <Link className="btn" href={`/courses/${c.id}`}>{ar ? c.ar : c.en}</Link>
       </p>
+
+      {!paid && n === c.lessons.length - 1 && <NextStep />}
     </>
   );
 }

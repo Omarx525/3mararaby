@@ -4,6 +4,7 @@ import { courses } from '@/lib/courses';
 import { useLang } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { themes } from '@/lib/theme';
+import NextStep from '@/components/NextStep';
 
 export default function Dashboard() {
   const { lang, t } = useLang();
@@ -35,6 +36,7 @@ export default function Dashboard() {
           </div>
         );
       })}
+      {done > 0 && <NextStep />}
     </>
   );
 }

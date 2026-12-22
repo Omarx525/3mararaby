@@ -6,6 +6,7 @@ import { getCourse } from '@/lib/courses';
 import { useLang } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import NextStep from '@/components/NextStep';
 
 export default function CoursePage() {
   const { id } = useParams<{ id: string }>();
@@ -55,6 +56,7 @@ export default function CoursePage() {
         </Link>
       ))}
       {full && !locked && <p><Link className="btn primary" href={`/certificate/${c.id}`}>{hasCert ? t('certTitle') : t('getCert')}</Link></p>}
+      {!paid && <NextStep />}
       {paid && (
         <p className="muted small">
           {ar ? 'المحتوى ده مكتوب ومتجرب على موديلات مجانية، وكل درس فيه تمرين واختبار زي باقي الموقع.' : 'This content is written and tested against free models, and every lesson has an exercise and a quiz like the rest of the site.'}
