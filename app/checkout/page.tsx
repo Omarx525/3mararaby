@@ -62,11 +62,13 @@ export default function Checkout() {
           <li>{ar ? 'هنراجع التحويل ونفعل الخطة.' : 'We review the transfer and activate the plan.'}</li>
         </ol>
       )}
+      {ok && (<>
       <label htmlFor="ref">{bk ? (ar ? 'رقم المرجع' : 'Transfer reference') : (ar ? 'رقم العملية' : 'Transaction reference')}</label>
       <input id="ref" type="text" dir="ltr" value={ref} onChange={(e) => setRef(e.target.value)} />
       {!bk && <><label htmlFor="ph">{ar ? 'رقم الموبايل اللي حولت منه' : 'Phone you sent from'}</label>
       <input id="ph" type="text" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} /></>}
-      <p><button type="button" className="btn primary" disabled={!ok || hasPending || ref.trim().length < 4 || (!bk && phone.trim().length < 6)} onClick={submit}>{ar ? 'ابعت للمراجعة' : 'Send for review'}</button></p>
+      <p><button type="button" className="btn primary" disabled={hasPending || ref.trim().length < 4 || (!bk && phone.trim().length < 6)} onClick={submit}>{ar ? 'ابعت للمراجعة' : 'Send for review'}</button></p>
+      </>)}
       <p className="muted small">{ar ? 'ما تكتبش بيانات كارت أو بنك أو الرقم السري. رقم العملية بس.' : 'Never enter card, bank or PIN data. The transaction reference only.'}</p>
       {msg && <div className="callout">{msg}</div>}
       {list.length > 0 && (<><h2>{ar ? 'طلباتك' : 'Your requests'}</h2><table className="tbl"><tbody>{list.map((x) => <tr key={x.id}><td>{x.plan}</td><td>{x.amount} {x.currency}</td><td>{st[x.status]?.[ar ? 0 : 1]}</td></tr>)}</tbody></table></>)}
